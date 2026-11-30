@@ -509,3 +509,76 @@ The report's statement that automated accessibility checks are absent is
 incorrect: the existing Playwright suite includes axe scans. The independent
 report is preserved. Optional extra tests and test-helper cleanup remain deferred.
 No migration, activation, or live database check was performed for this update.
+
+## November 12 — AI connection postponed to avoid costs
+
+Shorena decided to leave the OpenAI connection for later to avoid API costs.
+The app needs this connection to offer real AI-written invitation examples,
+conversation starters, and message improvements. We will choose the final model,
+write its instructions, set privacy and spending limits, and test real answers
+when we return to this step. OpenAI is still our planned provider.
+
+The Coach screen and backend code are built. Tests use sample answers instead
+of calling OpenAI. The running app cannot give real AI answers yet and shows
+that the service is unavailable. If we show sample answers in a demo, we must
+explain that they are samples. The real AI feature is still unfinished.
+
+We are also leaving deployment for later. The remaining work is to test the
+30-day resend database update before turning it on, check the app using only
+the keyboard, finish the notes and evaluation, prepare the local demo and paper,
+and complete the final review before an approved merge.
+
+This update changed only these notes. No new tests were run.
+
+## November 30 — Accessibility tooling decision and remaining cleanup
+
+Shorena approved keeping the current ESLint 10 setup and continuing with the
+existing `@axe-core/playwright` accessibility scans and manual accessibility
+testing. Revisit `eslint-plugin-jsx-a11y` when a released version officially
+supports ESLint 10; do not force an unsupported installation or downgrade the
+working lint setup for closeout. The current upstream package declares ESLint
+support through version 9. See the
+[official package information](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/main/package.json).
+
+Axe checks rendered pages; the deferred plugin would check JSX source. Neither
+replaces human keyboard and other manual accessibility checks. Those manual
+checks remain pending; this decision does not establish accessibility conformance.
+
+Documentation and file cleanup remain pending for final closeout. Review the
+candidate files and explain proposed changes before making edits or removing
+anything; preserve historical records and local work. This entry records the
+decision only, with no dependency, configuration, or application changes and no
+new tests run.
+
+## November 30 — User-reported Chrome manual walkthrough
+
+Shorena performed this walkthrough in Chrome on her computer and reported the
+results in conversation. Codex supplied instructions but did not independently
+observe or execute these checks. Browser version, operating system, exact window
+width, and individual test times were not recorded. Shorena reported that her
+`callingin-dev` Atlas cluster was active; its configuration was not inspected.
+No credentials or private account details are recorded here.
+
+| Check                      | Reported result                                                                                                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Keyboard sign-in and focus | Sign-in worked using the keyboard; Tab moved between controls and the selected control was visible.                                                                                                                            |
+| Social Battery             | Keyboard selection, Save Status, confirmation, and retaining the saved status after page reload worked.                                                                                                                        |
+| Invitation draft           | Keep writing retained the text and returned focus to the message; Discard cleared the draft.                                                                                                                                   |
+| Conversation draft         | Back to invitations showed a discard confirmation; Keep writing retained the reply and returned focus. Discard reply and go back returned to the invitation view; reopening the conversation showed the unsent reply was gone. |
+| Messaging                  | A message containing “test” was sent and seen by the other test account; a reply from that account appeared in the first account.                                                                                              |
+| Coach unavailable state    | Generate suggestion displayed “AI Coach is unavailable. Your writing is kept; you can write and send your own invitation.” The entered text remained. Real AI is not connected; no generated suggestion was tested.            |
+| 200% browser zoom          | The lower buttons were initially below the visible area; tabbing scrolled them into view and made them reachable. This is a limited reachability check, not a complete zoom/layout assessment.                                 |
+| Narrow browser window      | Shorena reported readable text and reachable buttons without sideways scrolling. This was a computer browser window, not an actual phone.                                                                                      |
+| Keyboard sign-out          | Sign-out returned to the signed-out screen.                                                                                                                                                                                    |
+| Sign-in error recovery     | One incorrect-password attempt showed a clear error; the password field remained reachable by keyboard for correction.                                                                                                         |
+
+These are reported passes for the paths above, not a full accessibility or
+security certification. Screen-reader/VoiceOver, Safari, and actual-phone checks
+remain unverified. This walkthrough did not test live AI generation, the deferred
+resend feature or its migration, database restart/backup behavior, or every
+previously documented live verification gap. The exact use of Refresh messages
+for each received message was not separately recorded.
+
+Only this progress entry was added for the approved recording step. No automated
+checks were rerun, application code changed, files removed, or Git submissions
+performed. Documentation cleanup and final closeout remain pending.
