@@ -1,6 +1,4 @@
-# CallingIn
-
-<img src="public/images/logo1.png" alt="CallingIn logo: two people joined by a heart" width="80">
+# <img src="public/images/logo1.png" alt="" width="48" height="48"> CallingIn
 
 ### Helping people begin the conversations that matter most
 
@@ -12,6 +10,37 @@ CallingIn is my Fall 2026 project for **CS 8674 – Project Course** in the
 - **Project period:** September–December 2026
 - **Status:** The core communication features work locally. Render deployment is
   being prepared. Real AI generation is not connected.
+
+## Table of Contents
+
+- [Project Links](#project-links)
+- [Overview](#overview)
+- [Mission](#mission)
+- [Main Features](#main-features)
+- [Application Screenshots](#application-screenshots)
+- [Application Design and Communication Flow](#application-design-and-communication-flow)
+- [Technologies Used](#technologies-used)
+- [Personal Writing and Ebook](#personal-writing)
+- [Project Objective and Research Question](#project-objective-and-research-question)
+- [Example User Journey](#example-user-journey)
+- [Architecture and Database](#architecture-and-database)
+- [Running Locally](#running-locally)
+- [Testing and Quality Checks](#testing-and-quality-checks)
+- [Learning Reflection](#learning-reflection)
+- [Known Limitations](#known-limitations)
+- [Future Improvements](#future-improvements)
+- [Project Documentation and Academic Deliverables](#project-documentation-and-academic-deliverables)
+- [Developed By and Usage](#developed-by-and-usage)
+
+## Project Links
+
+| Resource                                           | Link or status                                                                                                                |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Live application                                   | Coming soon — Render deployment is being prepared.                                                                            |
+| GitHub repository                                  | [CallingIn](https://github.com/ShorenaK/CallingIn_MasterProject)                                                              |
+| Research paper                                     | Coming soon — the paper is being prepared.                                                                                    |
+| Presentation deck                                  | Coming soon — the slides are being prepared.                                                                                  |
+| Ebook: If Words Had a Soul and the Right to Choose | [Read the full PDF](doc/ebook/If_Words_Had_a_Soul_and_the_Right_to_Choose.pdf) · [View on Payhip](https://payhip.com/b/htFDl) |
 
 ## Overview
 
@@ -150,6 +179,27 @@ The invitation area includes email lookup and an Open conversation button for an
 accepted invitation. This image shows the invitation screen, not the chat itself.
 
 ![Invitation area with Find person and an accepted invitation offering Open conversation](public/images/initaion_page_accpted.png)
+
+## Application Design and Communication Flow
+
+These updated design images show the wider vision for CallingIn. They are
+concepts, separate from the application screenshots above. Real AI generation,
+paid plans, and some of the pictured navigation remain future ideas.
+
+### Updated Application Design
+
+The design brings together preparing a message, receiving an invitation, and
+sharing availability through the horizontal Social Battery.
+
+![Updated CallingIn interface concept showing message preparation, invitation responses, and horizontal Social Battery](public/images/social-battery-horizontal.png)
+
+### Communication Flow Wireframe
+
+The wireframe maps the proposed journey from choosing someone to contact through
+writing, reviewing, and responding to an invitation. Page names, text limits, and
+some features in this planning image differ from the current implementation.
+
+![Updated CallingIn communication flow wireframe showing message preparation, optional AI assistance, recipient choices, and Social Battery](public/images/communication-flow-wireframe.png)
 
 ## Technologies Used
 
@@ -456,17 +506,6 @@ A memoir-writing assistant or a separate Trusted Circle application are addition
 personal ideas for later exploration. These are possibilities, not implemented
 features or promised delivery dates.
 
-## Design Journey
-
-The earlier concepts and wireframes show how the idea developed. They include
-features outside the current app, such as Trusted Circle and paid offerings.
-They should be read as design explorations rather than application screenshots.
-
-- [Original interface concept](public/images/callingin_concept.png).
-- [Original wireframe](public/images/figma_wire_frame.png).
-- [Horizontal Social Battery concept](public/images/social-battery-horizontal.png).
-- [Updated communication flow](public/images/communication-flow-wireframe.png).
-
 ## Project Documentation and Academic Deliverables
 
 The repository is the starting point for the feature demonstration and technical
@@ -491,7 +530,7 @@ questions. Supporting records explain how the work developed:
   settings and hosted verification still to complete.
 
 The **research paper** and **presentation deck** are being prepared. Their final
-links will be added here when the reviewed artifacts exist. The presentation
+links will be added to [Project Links](#project-links) when they are ready. The presentation
 will show the app's value and working features, explain design and technology
 choices, and discuss learning and future ideas. The paper will provide the
 detailed development account and reflection.
