@@ -162,7 +162,7 @@ communication outcomes, token efficiency, or cost without supporting records.
 - [November 30 quality review](sprint-05/quality-review-2026-11-30.md): recorded review and checks.
 - [Render deployment guide](sprint-05/render-deployment.md): setup and hosted checks.
 - [Project journey](project-journey.md): historical material; verify dates and completeness before citing.
-- [CallingIn presentation](https://docs.google.com/presentation/d/11t5_5elC64jLInwnhVakpbsZzdhaCHb9bYx3flKnVqM/edit): presentation prepared using the two reference decks.
+- [CallingIn presentation](https://docs.google.com/presentation/d/15nzKAY4xDQGUjBMIm_a19WvKMEbe93wyT8amU9Iodi8/edit): presentation prepared using the two reference decks.
 - [Ebook](ebook/If_Words_Had_a_Soul_and_the_Right_to_Choose.pdf): creative writing inspired during development.
 
 Before turning these notes into the paper:

@@ -77,7 +77,7 @@ mental health conditions or replace professional care.
 | Live application                                   | [Open CallingIn](https://callingin-masterproject.onrender.com/)                                                               |
 | GitHub repository                                  | [CallingIn](https://github.com/ShorenaK/CallingIn_MasterProject)                                                              |
 | Research paper                                     | Planned for December 1, 2026 — [working notes](doc/research-paper-notes.md).                                                  |
-| Presentation deck                                  | [View the presentation](https://docs.google.com/presentation/d/11t5_5elC64jLInwnhVakpbsZzdhaCHb9bYx3flKnVqM/edit)             |
+| Presentation deck                                  | [View the presentation](https://docs.google.com/presentation/d/15nzKAY4xDQGUjBMIm_a19WvKMEbe93wyT8amU9Iodi8/edit)             |
 | Ebook: If Words Had a Soul and the Right to Choose | [Read the full PDF](doc/ebook/If_Words_Had_a_Soul_and_the_Right_to_Choose.pdf) · [View on Payhip](https://payhip.com/b/htFDl) |
 
 ## Main Features
