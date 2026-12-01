@@ -1,4 +1,6 @@
-# <img src="public/images/logo1.png" alt="" width="48" height="48"> CallingIn
+<img align="right" src="public/images/logo1.png" alt="CallingIn logo" width="48" height="48">
+
+# CallingIn
 
 ### Helping people begin the conversations that matter most
 
@@ -13,9 +15,9 @@ CallingIn is my Fall 2026 project for **CS 8674 – Project Course** in the
 
 ## Table of Contents
 
-- [Project Links](#project-links)
 - [Overview](#overview)
 - [Mission](#mission)
+- [Project Links](#project-links)
 - [Main Features](#main-features)
 - [Application Screenshots](#application-screenshots)
 - [Application Design and Communication Flow](#application-design-and-communication-flow)
@@ -31,16 +33,6 @@ CallingIn is my Fall 2026 project for **CS 8674 – Project Course** in the
 - [Future Improvements](#future-improvements)
 - [Project Documentation and Academic Deliverables](#project-documentation-and-academic-deliverables)
 - [Developed By and Usage](#developed-by-and-usage)
-
-## Project Links
-
-| Resource                                           | Link or status                                                                                                                |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Live application                                   | Coming soon — Render deployment is being prepared.                                                                            |
-| GitHub repository                                  | [CallingIn](https://github.com/ShorenaK/CallingIn_MasterProject)                                                              |
-| Research paper                                     | Coming soon — the paper is being prepared.                                                                                    |
-| Presentation deck                                  | Coming soon — the slides are being prepared.                                                                                  |
-| Ebook: If Words Had a Soul and the Right to Choose | [Read the full PDF](doc/ebook/If_Words_Had_a_Soul_and_the_Right_to_Choose.pdf) · [View on Payhip](https://payhip.com/b/htFDl) |
 
 ## Overview
 
@@ -78,6 +70,16 @@ without AI is another idea for later development.
 
 CallingIn is a communication project. It is not intended to diagnose or treat
 mental health conditions or replace professional care.
+
+## Project Links
+
+| Resource                                           | Link or status                                                                                                                |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Live application                                   | Coming soon — Render deployment is being prepared.                                                                            |
+| GitHub repository                                  | [CallingIn](https://github.com/ShorenaK/CallingIn_MasterProject)                                                              |
+| Research paper                                     | Coming soon — the paper is being prepared.                                                                                    |
+| Presentation deck                                  | Coming soon — the slides are being prepared.                                                                                  |
+| Ebook: If Words Had a Soul and the Right to Choose | [Read the full PDF](doc/ebook/If_Words_Had_a_Soul_and_the_Right_to_Choose.pdf) · [View on Payhip](https://payhip.com/b/htFDl) |
 
 ## Main Features
 
