@@ -1,4 +1,4 @@
-# CallingIn <img src="public/images/logo-rounded.png" alt="" width="32" height="32">
+# CallingIn
 
 ### Helping people begin the conversations that matter most
 
