@@ -1,4 +1,4 @@
-# CallingIn
+# CallingIn <img src="public/images/logo-transparent-draft.png" alt="" width="32" height="32">
 
 ### Helping people begin the conversations that matter most
 
