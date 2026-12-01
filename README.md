@@ -495,6 +495,20 @@ about a change, three simple questions—_What, why, and how?_—gave me a way t
 pause and understand the decision. They encouraged me to question the agents,
 communicate more clearly, and develop confidence in my own judgment.
 
+Our workflow grew into five practical layers of guardrails: human approval and
+agent instructions; local automated and manual checks; staged-file lint and formatting checks before
+committing; independent review through Claude's project skill; and GitHub
+Actions checks after changes reached the repository. This is how I describe the
+workflow, rather than a guarantee that every mistake will be caught. The layers
+overlap, and some depend on us choosing to run them.
+
+A dependency warning on December 1 made this concrete. An earlier GitHub run had
+passed, but a later dependency audit flagged a critical advisory in a helper
+used by ESLint. The quality check failed even though lint, types, tests, and the
+build had passed. Updating that helper cleared the local audit. I learned that
+passing one check, or passing yesterday, does not mean the work is finished.
+GitHub marked the run as failed; it did not prevent the commit from being pushed.
+
 One of my biggest frustrations was dealing with hallucinations and losing
 context between sessions. There were moments when I felt that I was repeating
 conversations, explaining decisions we had already made, or questioning
@@ -510,6 +524,15 @@ use tokens more strategically. I would build on the review skill I created for
 CallingIn and develop additional skills that help agents verify their claims,
 audit their work, and respect established project decisions. Saved notes and
 skills would support that process, while I would still need to check the results.
+
+I also noticed an unexpected change outside the project. While trying to manage
+token use with Codex and Claude, I developed a habit of asking shorter, more
+direct questions and expecting clearer answers. I began noticing that habit in
+everyday conversations too: fewer words, less explanation, and more direct
+questions. It made me reflect on how working with LLM agents was influencing
+not only my development process, but also the way I communicated with people.
+This is a personal observation, not a measured change in communication or token
+savings.
 
 Toward the end of CallingIn, I began learning how to coordinate work in parallel.
 While I worked on deploying the application to Render, Codex prepared the

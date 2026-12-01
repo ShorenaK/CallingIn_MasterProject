@@ -188,3 +188,61 @@ was still in progress.
 
 Work on the paper is planned for December 1, 2026. Use the reflection and notes
 above as starting material; the final paper has not yet been written.
+
+## December 1 — Guardrails and a Dependency-Audit Failure
+
+Professor Albert Lionelle helped Shorena establish guardrails during the first
+two sprints. She described learning to ask what would change, why it was needed,
+and how it would work before approving changes. Credit his guidance without
+attributing every tool choice or implementation detail to him.
+
+### Five Practical Layers in the Current Workflow
+
+These five layers are a way of grouping the implemented workflow, not a formal
+security certification or five independent automatic barriers. The same checks
+appear at more than one stage.
+
+| Layer                                     | What is implemented                                                                                                                                                                                                          | Scope and limits                                                                                                                                                 |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Human decisions and agent instructions | Approval rules in AGENTS.md; explanation before changes; Codex/Claude responsibilities; curated project memory and session handoffs                                                                                          | Instructions and saved context support human oversight. They do not prevent all agent errors or guarantee accurate recall.                                       |
+| 2. Local verification                     | ESLint, Prettier, strict JavaScript checking through TypeScript/JSDoc, backend tests with coverage, Playwright browser tests, axe scans, frontend builds, root/frontend/backend npm audits, and reported manual walkthroughs | Checks must be run and their results interpreted. Mocked browser tests, coverage, and automated accessibility scans do not prove every real interaction works.   |
+| 3. Before committing                      | Husky pre-commit hook invokes lint-staged; staged frontend/backend JavaScript receives ESLint checks, and supported staged text/code files receive a Prettier check                                                          | This hook checks applicable staged files for lint and formatting; it does not automatically run the full test suite or dependency audits. Hooks can be bypassed. |
+| 4. Independent review                     | The manually invoked Claude quality-review skill runs checks and reviews code, documentation, and tests                                                                                                                      | Review is read-only and requires invocation. It is not an automatic background review or a guarantee of correctness.                                             |
+| 5. Repository verification                | GitHub Actions runs on main/sprint pushes, main pull requests, or manual dispatch; installs locked dependencies and runs lint, formatting, types, backend coverage, build, browser/axe tests, and three dependency audits    | A failed run marks the quality result red. The workflow alone does not block a push or establish enforced branch protection.                                     |
+
+Sources checked in the repository: [agent instructions](../AGENTS.md),
+[package scripts](../package.json), [pre-commit hook](../.husky/pre-commit),
+[staged-file configuration](../.lintstagedrc.json),
+[ESLint configuration](../eslint.config.mjs),
+[JavaScript type-check configuration](../tsconfig.base.json),
+[Claude review skill](../.claude/skills/quality-review/SKILL.md), and
+[GitHub workflow](../.github/workflows/quality.yml).
+
+### What Happened on December 1
+
+- The earlier [run for 870c7c8](https://github.com/ShorenaK/CallingIn_MasterProject/actions/runs/46578283698) passed.
+- The [run for b42d31a](https://github.com/ShorenaK/CallingIn_MasterProject/actions/runs/46580717772) failed at Audit shared dependencies. Lint, formatting, types, backend coverage tests, frontend build, and browser/accessibility tests had passed. The frontend and backend audit steps were skipped after the failure.
+- A subsequent local root audit reported one critical advisory in cross-spawn 7.0.6, an indirect development dependency used by ESLint. This supports the diagnosis, although the exact server audit log was not retrieved.
+- The [GitHub advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) describes Windows batch-command injection and identifies 7.1.0 as a patched release. Its GitHub database publication/review date is December 1. Do not describe this as an application feature failing or evidence of an exploited app.
+- With Shorena's approval, a targeted update resolved cross-spawn to 7.1.2. Only its version, download URL, and integrity entry changed in the root package-lock.json; package.json and application source stayed unchanged.
+- Verification after the update: root npm audit reported zero vulnerabilities; lint, lockfile formatting, and Git whitespace checks passed. The full suites and frontend/backend audits were not rerun as part of this targeted local fix.
+- At the time these notes were written, the fix was local and had not yet received a new GitHub Actions result. A later commit/push or green run must be verified separately.
+
+The lesson is that checks overlap and can detect different problems at different
+times. This was not proof that a previous local audit missed an advisory that
+was already available. Dependency findings can change as advisory data changes.
+The failed GitHub result did not stop the commit from reaching the repository.
+
+### Personal Reflection — Communication Beyond the Project
+
+I also noticed an unexpected change outside the project. While trying to manage
+token use with Codex and Claude, I developed a habit of asking shorter, more
+direct questions and expecting clearer answers. I began noticing that habit in
+everyday conversations too: fewer words, less explanation, and more direct
+questions. It made me reflect on how working with LLM agents was influencing
+not only my development process, but also the way I communicated with people.
+
+This passage records Shorena's own observation. No token savings, communication
+efficiency, productivity gains, or causal change in behavior have been measured.
+The paper can explore what this directness felt like and when more explanation
+was still useful, without inventing experiences or research results.
