@@ -19,8 +19,9 @@ that person's choice to accept, wait, or take space.
 **Current status:** Accounts, invitations, private messaging, and Social Battery
 work in the local application. AI Coach controls and the backend foundation are
 built, but real AI generation is not connected. Sprint 5 remains on its own branch
-pending final review and merge approval. Public deployment is outside the final
-submission scope.
+pending final review and merge approval. Render deployment is being prepared;
+the app is not yet confirmed live. See the
+[deployment guide](doc/sprint-05/render-deployment.md).
 
 ## Table of Contents
 
@@ -243,9 +244,9 @@ Feature code is organized under `frontend/src/account/`, `invitations/`,
 
 ## Running Locally
 
-CallingIn is intended for a local demonstration for this submission. Public
-hosting is not required. **MongoDB must still be available** for accounts,
-sessions, invitations, messages, and Social Battery.
+CallingIn can be demonstrated locally, and hosting is being prepared on Render.
+**MongoDB must still be available** for accounts, sessions, invitations, messages,
+and Social Battery.
 
 ### 1. Install Dependencies
 
@@ -499,6 +500,8 @@ questions. Supporting records explain how the work developed:
   [daily command reference](doc/daily-commands.md).
 - [Frontend development guide](frontend/README.md) and
   [agent responsibilities and approval rules](AGENTS.md).
+- [Render deployment guide](doc/sprint-05/render-deployment.md), including private
+  settings and hosted verification still to complete.
 
 The **research paper** and **presentation deck** are being prepared. Their final
 links will be added here when the reviewed artifacts exist. The presentation

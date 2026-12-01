@@ -582,3 +582,68 @@ for each received message was not separately recorded.
 Only this progress entry was added for the approved recording step. No automated
 checks were rerun, application code changed, files removed, or Git submissions
 performed. Documentation cleanup and final closeout remain pending.
+
+## November 30 — Approved Render deployment preparation
+
+Shorena changed the earlier local-only direction and requested preparation of the
+code for Render. This step prepares one service for the frontend and API; it does
+not create a Render service, publish it, merge Sprint 5, or authorize new Git
+submissions. Starting checkpoint: `0f16a90` on `sprint-05-ai-coach`, clean before
+this work. The earlier README, ebook, covers, and application images had already
+been committed and pushed at that checkpoint.
+
+### Changes
+
+- Added `backend/src/hosting.js` to validate explicit proxy settings and the
+  production frontend build. Development keeps loopback binding; production
+  listens on `0.0.0.0` using the assigned port.
+- Express serves a fresh `frontend/build` in production. Existing API routes
+  take precedence; unknown API paths return JSON 404. Unknown pages and assets
+  do not fall back to the app, and dotfiles are not served.
+- Proxy trust remains off by default. An explicit setting permits only one
+  immediate hop; blanket trust and arbitrary larger values are rejected. Secure
+  cookies follow Express's configured trust without weakening the existing
+  session or origin/JSON protections. Extracted the existing authentication
+  configuration validation to keep the app factory within the lint size limit.
+- Added hosting, production-startup, secure-cookie, forwarded-identity, and
+  rate-limit-isolation regressions using temporary servers and simulated storage.
+- Updated the public environment example, generated-output exclusions, README
+  deployment status, and the [Render guide](render-deployment.md). No packages
+  were added or installed. The old tracked dist files remain unchanged.
+
+### Verification Run During This Step
+
+- **330 backend tests passed**, zero failures/skips; coverage **100% lines and
+  functions, 98.04% branches**. The new hosting module measured 100% across all
+  three categories. Storage is simulated, not live Atlas.
+- **122 mocked Chromium tests passed in one run**, including the existing axe
+  scans. No frontend coverage percentage is claimed.
+- Lint, frontend/backend type checks, repository formatting, and whitespace
+  checks passed. Changed-document local links were checked.
+- Scratch Vite build passed at `/private/tmp/callingin-render-build.S3n2uU`.
+  A temporary Express server served its real HTML, JS and CSS assets, health
+  response, API 404, and private-path rejection successfully. This smoke check
+  used no database, real login, private configuration, or AI service.
+
+The first focused test attempt could not listen on localhost under the sandbox
+and reported EPERM failures. After local-server execution was allowed, all 34
+tests in that initial focused set passed. Lint initially found the expanded app
+factory one line over the existing limit; extracting its authentication validation
+resolved it without changing the lint rules. Later added regressions are included
+in the final 330-test result.
+
+### Still Required for Hosted Acceptance
+
+Render creation, private environment settings, the chosen Atlas database and
+network access, hosted login/cookie checks, actual proxy/client-IP isolation, and
+the end-to-end hosted journey remain unverified. Render has multiple ingress
+layers: one-hop trust may identify an intermediary and group visitors under one
+rate limit. The guide requires checking this and stopping for focused review if
+it occurs, rather than blindly increasing trust. Local header simulations do not
+prove the real ingress behavior. Process-local rate limits remain a documented
+single-instance demonstration limitation.
+
+AI stays disconnected, resend defaults off, and no migration or live database
+check ran. No private `.env` was read, credential printed, network dependency
+audit run, service created, or Git submission performed. Focused independent
+review and explicit Git approval remain before publishing the prepared code.

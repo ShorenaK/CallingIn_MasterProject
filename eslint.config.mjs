@@ -5,7 +5,14 @@ import refresh from 'eslint-plugin-react-refresh';
 import prettier from 'eslint-config-prettier';
 
 export default [
-  { ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**'] },
+  {
+    ignores: [
+      '**/node_modules/**',
+      '**/dist/**',
+      'frontend/build/**',
+      '**/coverage/**',
+    ],
+  },
   {
     files: [
       'frontend/**/*.{js,jsx}',

@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import { EventEmitter, once } from 'node:events';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { startBackend, configureShutdown } from '../src/lifecycle.js';
 import { createApp } from '../src/app.js';
@@ -47,6 +50,7 @@ test('startup prepares storage before serving health, and stop closes all resour
   assert.equal(state.prepared, true);
   assert.equal(state.authPrepared, true);
   assert.equal(state.logs.length, 2);
+  assert.equal(server.address().address, '127.0.0.1');
   const response = await fetch(
     `http://127.0.0.1:${server.address().port}/api/health`,
   );
@@ -69,6 +73,39 @@ test('connection failure does not initialize storage or start HTTP', async () =>
   assert.equal(state.prepared, false);
   assert.equal(state.authPrepared, false);
   assert.deepEqual(state.logs, []);
+});
+
+test('invalid hosting configuration fails before opening the database', async () => {
+  const { options } = setup();
+  options.env = { TRUST_PROXY_HOPS: 'true' };
+  options.connect = () =>
+    assert.fail('Must validate hosting before connecting');
+  await assert.rejects(startBackend(options), /TRUST_PROXY_HOPS/);
+});
+
+test('production binds publicly on the assigned port and serves the fresh frontend', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'callingin-production-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  await writeFile(
+    join(directory, 'index.html'),
+    '<title>Fresh CallingIn build</title>',
+  );
+  const { options } = setup();
+  delete options.port;
+  options.env = {
+    NODE_ENV: 'production',
+    FRONTEND_BUILD_DIR: directory,
+    TRUST_PROXY_HOPS: '1',
+    PORT: '0',
+  };
+  const { server, stop } = await startBackend(options);
+  t.after(stop);
+  assert.equal(server.address().address, '0.0.0.0');
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const response = await fetch(url);
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /Fresh CallingIn build/);
+  assert.equal((await fetch(`${url}/api/health`)).status, 200);
 });
 
 test('index setup failure closes the database and hides private details', async () => {

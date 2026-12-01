@@ -1,4 +1,5 @@
 import { prepareMessages } from './message-storage.js';
+import { readHostingConfiguration } from './hosting.js';
 import { createApp } from './app.js';
 import { connectDatabase } from './database.js';
 import { prepareUsers } from './registration.js';
@@ -11,11 +12,12 @@ import { prepareConversations } from './conversation-storage.js';
 /**
  * @param {import('express').Express} app
  * @param {string | number} port
+ * @param {string} host
  * @returns {Promise<import('node:http').Server>}
  */
-function listen(app, port) {
+function listen(app, port, host) {
   return new Promise((resolve, reject) => {
-    const server = app.listen(Number(port), '127.0.0.1');
+    const server = app.listen(Number(port), host);
     /** @param {Error} error */
     function onError(error) {
       server.removeListener('listening', onListening);
@@ -125,6 +127,7 @@ export async function startBackend(options = {}) {
     shutdownTimeoutMs,
     port = env.PORT || 3001,
   } = { ...defaults, ...options };
+  const hosting = readHostingConfiguration(env);
   const database = await connect();
   let stage =
     'Account storage setup failed. Check database permissions and existing accounts.';
@@ -145,9 +148,9 @@ export async function startBackend(options = {}) {
       'Authentication setup failed. Check SESSION_SECRET, APP_ORIGIN, and session storage permissions.';
     const authentication = await prepareAuthentication(database.db, env);
     stage = 'CallingIn backend failed to listen. Check the port configuration.';
-    const app = makeApp(database.db, authentication);
+    const app = makeApp(database.db, authentication, undefined, hosting);
     app.locals.invitationResendEnabled = resendEnabled;
-    server = await listen(app, port);
+    server = await listen(app, port, hosting.host);
   } catch {
     // Session storage borrows this database's MongoClient. Closing the shared
     // connection once releases account and session resources, including failures
@@ -162,7 +165,7 @@ export async function startBackend(options = {}) {
   });
   logger.log('MongoDB connected and ping verified.');
   logger.log(
-    `CallingIn backend listening at http://127.0.0.1:${/** @type {import('node:net').AddressInfo} */ (server.address()).port}`,
+    `CallingIn backend listening at http://${hosting.host}:${/** @type {import('node:net').AddressInfo} */ (server.address()).port}`,
   );
   return { server, stop };
 }

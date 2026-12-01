@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import express from 'express';
+import { createApp } from '../src/app.js';
 import {
   createSessionMiddleware,
   setSessionPersistence,
@@ -48,9 +48,9 @@ function fakeDatabase() {
   return { db, records, indexes };
 }
 
-async function sessionServer(t, env = settings) {
+async function sessionServer(t, env = settings, hosting = {}) {
   const storage = fakeDatabase();
-  const app = express();
+  const app = createApp(undefined, undefined, undefined, hosting);
   app.use(await createSessionMiddleware(storage.db, env));
   // This test route isolates cookie persistence from the real login handler.
   app.get('/start/:remember', (req, res) => {
@@ -131,5 +131,37 @@ test('production refuses to send a secure session cookie over plain HTTP', async
     NODE_ENV: 'production',
   });
   const response = await fetch(`${url}/start/yes`);
+  assert.equal(response.headers.get('set-cookie'), null);
+});
+
+test('explicit proxy trust enables a Secure session cookie through HTTPS ingress', async (t) => {
+  const { url } = await sessionServer(
+    t,
+    { ...settings, NODE_ENV: 'production' },
+    { trustProxyHops: 1 },
+  );
+  const headers = {
+    'X-Forwarded-Proto': 'https',
+    'X-Forwarded-For': '198.51.100.20',
+  };
+  const response = await fetch(`${url}/start/yes`, { headers });
+  const cookie = response.headers.get('set-cookie');
+  assert.match(cookie, /; Secure/);
+  assert.match(cookie, /HttpOnly/);
+  assert.match(cookie, /SameSite=Lax/);
+  const read = await fetch(`${url}/read`, {
+    headers: { ...headers, cookie: cookie.split(';')[0] },
+  });
+  assert.deepEqual(await read.json(), { userId: 'test-user' });
+});
+
+test('forwarded HTTPS cannot enable secure cookies without explicit proxy trust', async (t) => {
+  const { url } = await sessionServer(t, {
+    ...settings,
+    NODE_ENV: 'production',
+  });
+  const response = await fetch(`${url}/start/no`, {
+    headers: { 'X-Forwarded-Proto': 'https' },
+  });
   assert.equal(response.headers.get('set-cookie'), null);
 });
