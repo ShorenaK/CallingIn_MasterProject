@@ -1,6 +1,4 @@
-<img align="right" src="public/images/logo1.png" alt="CallingIn logo" width="48" height="48">
-
-# CallingIn
+# CallingIn <img src="public/images/logo1.png" alt="" width="40" height="40">
 
 ### Helping people begin the conversations that matter most
 
@@ -403,7 +401,6 @@ On November 30, I tested CallingIn in Chrome on my computer and reported that:
 
 These are my reported observations, recorded in the
 [Sprint 5 progress notes](doc/sprint-05/sprint-05-progress.md#november-30--user-reported-chrome-manual-walkthrough).
-Screen-reader, Safari, and actual-phone testing remain unverified.
 
 An earlier [live test report](doc/sprint-04/live-verification-2026-11-03.md)
 records 101 assertions against the running application and MongoDB at the
@@ -444,28 +441,73 @@ setup. Snyk is an optional future tool.
 
 ## Learning Reflection
 
-Working with coding agents was new to me. At first, I was excited by how much
-an agent could produce, but I sometimes lost track of the changes and did not
-understand them as they happened. Git branches, worktrees, file organization,
-and keeping context between sessions were areas of struggle. I changed my
-approach by asking what would change, why it was needed, and how it would work
-before approving a step. Short explanations and everyday analogies helped me
-connect commands to their purpose. I also learned to keep scope decisions,
-implementation, review findings, and completed verification separate.
+### More Than Building an Application
 
-Another lesson was that building a feature and proving how it behaves are
-different tasks. A working backend still needs a usable screen, and a high
-coverage number does not mean every user experience has been checked. Preserving
-an unsent reply, confirming before discarding it, and testing with the keyboard
-made these details concrete. Codex assisted with approved implementation and
-Claude supplied independent review, while I remained responsible for choices
-and approval. For future projects, I want to understand the workflow earlier,
-keep documentation easier to navigate, and evaluate future AI suggestions for
-meaning, tone, and user control. These are personal observations; I have not measured productivity or learning gains.
+When I started CallingIn, I thought I was going to learn how to build an
+application with AI. I did not expect the experience to challenge me personally
+or change the way I think. It was exciting, frustrating, overwhelming, and
+rewarding, sometimes all at once.
 
-This summary draws on the dated [project journey](doc/project-journey.md).
-The research paper will expand on the process, evidence, challenges, and future
-ideas rather than treating personal impressions as measured research findings.
+Working with LLM-based coding agents felt like entering a new era. I was
+fascinated by the possibilities, but I also felt uncomfortable with how quickly
+things were moving. An idea could become code within minutes, yet I sometimes
+struggled to understand what had actually been created. There were moments when
+I felt excited about my progress and other moments when I questioned whether I
+was truly learning or simply watching AI build something for me. That uncertainty
+was difficult to accept.
+
+Eventually, I began to see CallingIn as a team of three: myself, Codex, and Claude.
+I liked the idea of having teammates, but I did not yet know how to lead them.
+I had to discover their strengths, recognize their limitations, and learn how to
+communicate my expectations. I found Claude particularly helpful in design, while
+I relied more on Codex for implementation. However, because I did not fully
+understand how to manage token consumption, I could not always use Claude as
+effectively as I wanted. I eventually focused its role on establishing guardrails
+and auditing the work, for which I created a project-specific review skill.
+
+I am grateful to Professor Lionelle for helping me find direction. During the
+first two sprints, we spent time establishing guardrails. As the project became
+more complex, I began to understand their importance. Whenever I felt unsure
+about a change, three simple questions—_What, why, and how?_—gave me a way to
+pause and understand the decision. They encouraged me to question the agents,
+communicate more clearly, and develop confidence in my own judgment.
+
+One of my biggest frustrations was dealing with hallucinations and losing
+context between sessions. There were moments when I felt that I was repeating
+conversations, explaining decisions we had already made, or questioning
+information that the agents presented with complete confidence. Understanding
+token usage was another challenge, and it is something I still want to improve.
+Although we created a project memory folder, I have not yet mastered a consistent
+way of preserving and restoring context across sessions.
+
+If I were starting another project today, I would approach it differently.
+I would invest more time in creating reusable skills for both Codex and Claude,
+establishing a better system for managing session context, and learning how to
+use tokens more strategically. I would build on the review skill I created for
+CallingIn and develop additional skills that help agents verify their claims,
+audit their work, and respect established project decisions. Saved notes and
+skills would support that process, while I would still need to check the results.
+
+Perhaps the most meaningful lesson was realizing that I did not need to have all
+the answers, but I needed to learn how to ask better questions. I learned that
+trusting AI does not mean accepting everything it produces, and that questioning
+its decisions is an essential part of collaboration.
+
+CallingIn changed more than my understanding of software development. It changed
+my relationship with technology and my understanding of my own role in the
+development process. I entered this project wanting to learn how to build with
+AI. As I prepare to finish it, I have a deeper appreciation for something I
+consider even more valuable: learning how to think independently while working
+alongside AI.
+
+I still have much to learn, and that is what makes this experience so exciting.
+CallingIn is not just the application I built; it is the beginning of a different
+way of learning, creating, and thinking.
+
+The dated [project journey](doc/project-journey.md) records earlier experiences
+along the way. The research paper will expand on this personal reflection and
+the project's documented development and testing. I have not measured changes
+in productivity, learning, or token costs.
 
 ## Known Limitations
 
