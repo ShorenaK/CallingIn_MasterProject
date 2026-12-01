@@ -15,6 +15,7 @@ CallingIn is my Fall 2026 project for **CS 8674 – Project Course** in the
 
 - [Overview](#overview)
 - [Mission](#mission)
+- [Why AI-Assisted Communication?](#why-ai-assisted-communication)
 - [Project Links](#project-links)
 - [Main Features](#main-features)
 - [Application Screenshots](#application-screenshots)
@@ -69,6 +70,28 @@ without AI is another idea for later development.
 
 CallingIn is a communication project. It is not intended to diagnose or treat
 mental health conditions or replace professional care.
+
+## Why AI-Assisted Communication?
+
+Finding the right words can be difficult, especially when emotions are strong.
+What we intend to express may come across differently to another person. A
+message meant to explain hurt, ask for understanding, or reconnect can sound
+blaming or pressuring.
+
+CallingIn's vision is to offer AI as an optional writing companion: helping
+someone pause, consider how their words might be received, and explore another
+way to express the same meaning. It could suggest removing accusatory wording,
+softening an unintended demand, or making a request clearer—while leaving the
+person in control of what they say and send.
+
+This idea connects to my book, _If Words Had a Soul and the Right to Choose_,
+which reflects on words, intention, and their lasting effects. AI cannot know
+everything about a relationship or guarantee a better conversation. Its proposed
+role is to support thoughtful expression while preserving the writer's voice and
+the recipient's freedom to respond.
+
+Real AI generation is not connected in the current application. This remains a
+direction for future development and evaluation.
 
 ## Project Links
 
