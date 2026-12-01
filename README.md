@@ -8,8 +8,8 @@ CallingIn is my Fall 2026 project for **CS 8674 – Project Course** in the
 - **Developed by:** Shorena K. Anzhilov
 - **Faculty advisor:** Professor Albert Lionelle
 - **Project period:** September–December 2026
-- **Status:** The core communication features work locally. Render deployment is
-  being prepared. Real AI generation is not connected.
+- **Status:** The application is hosted on [Render](https://callingin-masterproject.onrender.com/).
+  Real AI generation is not connected.
 
 ## Table of Contents
 
@@ -73,10 +73,10 @@ mental health conditions or replace professional care.
 
 | Resource                                           | Link or status                                                                                                                |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Live application                                   | Coming soon — Render deployment is being prepared.                                                                            |
+| Live application                                   | [Open CallingIn](https://callingin-masterproject.onrender.com/)                                                               |
 | GitHub repository                                  | [CallingIn](https://github.com/ShorenaK/CallingIn_MasterProject)                                                              |
-| Research paper                                     | Coming soon — the paper is being prepared.                                                                                    |
-| Presentation deck                                  | Coming soon — the slides are being prepared.                                                                                  |
+| Research paper                                     | Planned for December 1, 2026 — [working notes](doc/research-paper-notes.md).                                                  |
+| Presentation deck                                  | [View the presentation](https://docs.google.com/presentation/d/11t5_5elC64jLInwnhVakpbsZzdhaCHb9bYx3flKnVqM/edit)             |
 | Ebook: If Words Had a Soul and the Right to Choose | [Read the full PDF](doc/ebook/If_Words_Had_a_Soul_and_the_Right_to_Choose.pdf) · [View on Payhip](https://payhip.com/b/htFDl) |
 
 ## Main Features
@@ -203,18 +203,18 @@ some features in this planning image differ from the current implementation.
 
 ## Technologies Used
 
-| Area                 | Technologies                                                          |
-| -------------------- | --------------------------------------------------------------------- |
-| Frontend             | React 19, JavaScript, HTML, CSS, Vite, Fetch API                      |
-| Backend              | Node.js 26, Express 5                                                 |
-| Database             | MongoDB Atlas and the native MongoDB driver                           |
-| Sign-in sessions     | express-session and connect-mongo                                     |
-| Password storage     | Salted scrypt hashes                                                  |
-| Code checks          | ESLint, Prettier, TypeScript checking JavaScript with JSDoc           |
-| Testing              | Node's test runner, Playwright, axe-core                              |
-| Development workflow | Git, GitHub, GitHub Actions, Husky, lint-staged                       |
-| Coding assistance    | Codex for approved implementation; Claude for independent review      |
-| Planned hosting      | Render, with deployment preparation completed and live checks pending |
+| Area                 | Technologies                                                     |
+| -------------------- | ---------------------------------------------------------------- |
+| Frontend             | React 19, JavaScript, HTML, CSS, Vite, Fetch API                 |
+| Backend              | Node.js 26, Express 5                                            |
+| Database             | MongoDB Atlas and the native MongoDB driver                      |
+| Sign-in sessions     | express-session and connect-mongo                                |
+| Password storage     | Salted scrypt hashes                                             |
+| Code checks          | ESLint, Prettier, TypeScript checking JavaScript with JSDoc      |
+| Testing              | Node's test runner, Playwright, axe-core                         |
+| Development workflow | Git, GitHub, GitHub Actions, Husky, lint-staged                  |
+| Coding assistance    | Codex for approved implementation; Claude for independent review |
+| Hosting              | Render; hosted verification remains separate from local checks   |
 
 The application is written in JavaScript. TypeScript checks the source without
 converting it or producing extra code files. MongoDB stores sessions as well as
@@ -301,7 +301,8 @@ No migration is needed for ordinary local setup or the planned demo deployment.
 
 ## Running Locally
 
-CallingIn can be demonstrated locally, and hosting is being prepared on Render.
+CallingIn is hosted on [Render](https://callingin-masterproject.onrender.com/)
+and can also be demonstrated locally.
 **MongoDB must still be available** for accounts, sessions, invitations, messages,
 and Social Battery.
 
@@ -495,6 +496,18 @@ responsible for reviewing the results and deciding what represented my project.
 This experience helped me think more carefully about dividing responsibilities
 while staying involved in the work.
 
+### Challenges — Deploying on Render
+
+Deploying CallingIn on Render became another challenge near the end of the
+project. I had difficulties getting the application online, even though it
+already worked locally. Reaching the point where I could share a live link was
+an important moment for me. It reminded me that building an application and
+making it available to other people involve different kinds of work. I want to
+explain the specific difficulties and what helped me resolve them in the
+research paper.
+
+### What I Take Forward
+
 Perhaps the most meaningful lesson was realizing that I did not need to have all
 the answers, but I needed to learn how to ask better questions. I learned that
 trusting AI does not mean accepting everything it produces, and that questioning
@@ -575,11 +588,11 @@ questions. Supporting records explain how the work developed:
 - [Render deployment guide](doc/sprint-05/render-deployment.md), including private
   settings and hosted verification still to complete.
 
-The **research paper** and **presentation deck** are being prepared. Their final
-links will be added to [Project Links](#project-links) when they are ready. The presentation
-will show the app's value and working features, explain design and technology
-choices, and discuss learning and future ideas. The paper will provide the
-detailed development account and reflection.
+The **presentation deck** is available in [Project Links](#project-links).
+It covers the app's value and working features, design and technology choices,
+learning, and future ideas. Work on the **research paper** is planned for
+December 1, 2026. The [research notes](doc/research-paper-notes.md) already collect
+reflection material, workspace prompts, and evidence to develop into the paper.
 
 Earlier sprint records, archived READMEs, and meeting drafts are retained as
 history. Their descriptions apply to their recorded dates and may differ from
