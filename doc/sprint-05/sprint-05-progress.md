@@ -58,7 +58,7 @@ Documents prepared:
   live/manual verification inherited from the merged work.
 - This progress record.
 - [Command guide](commands_sprint-05.md), based on the current package scripts.
-- [Meeting 5 — November 10](../meetings/meeting-5_2026-11-10.md), with an updated
+- [Meeting 6 — November 10](../meetings/meeting-6_2026-11-10.md), with an updated
   agenda and all five Meeting 4 question sections preserved verbatim.
 - The earlier November 3 Meeting 5 draft is retained with a rescheduling note;
   historical references are not broken and no advisor responses are invented.

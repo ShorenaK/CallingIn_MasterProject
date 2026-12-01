@@ -6,7 +6,7 @@
 
 **Semester target:** November 10–23; advisor review target November 24.
 
-**Next meeting:** [Meeting 5 — Tuesday, November 10](../meetings/meeting-5_2026-11-10.md).
+**Next meeting:** [Meeting 6 — Tuesday, November 10](../meetings/meeting-6_2026-11-10.md).
 
 ## Intended scope
 

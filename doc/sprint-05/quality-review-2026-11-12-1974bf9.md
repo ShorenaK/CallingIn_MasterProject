@@ -6,7 +6,7 @@ Reviewer: Claude. Read-only review: no code changed, nothing installed, no
 network access, no database access, no `.env` read.
 
 `HEAD` is `c417d7b`. The two commits after `1974bf9` change only
-`doc/meetings/meeting-5_2026-11-10.md` (`git diff --stat`), so the checks below
+`doc/meetings/meeting-5_2026-11-10.md` (now [Meeting 6](../meetings/meeting-6_2026-11-10.md)) (`git diff --stat`), so the checks below
 ran on `HEAD` and are valid for the `1974bf9` code. The commit's own diff was
 read with `git show`.
 
