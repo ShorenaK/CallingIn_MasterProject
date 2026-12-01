@@ -1,164 +1,218 @@
 # CallingIn
 
+<img src="public/images/logo1.png" alt="CallingIn logo: two people joined by a heart" width="80">
+
 ### Helping people begin the conversations that matter most
 
-![CallingIn logo: two people joined by a heart](public/images/logo1.png)
+CallingIn is my Fall 2026 project for **CS 8674 – Project Course** in the
+**M.S. in Computer Science (ALIGN)** program.
 
-**Developed by Shorena K. Anzhilov**
+- **Developed by:** Shorena K. Anzhilov
+- **Faculty advisor:** Professor Albert Lionelle
+- **Project period:** September–December 2026
+- **Status:** The core communication features work locally. Render deployment is
+  being prepared. Real AI generation is not connected.
 
-**CS 8674 – Project Course | M.S. in Computer Science (ALIGN)**
+## Overview
 
-**Faculty advisor:** Professor Albert Lionelle
+Starting a conversation can be harder than sending a message.
 
-**Project period:** September–December 2026
+Someone may want to reconnect with a friend, express appreciation, offer an
+apology, or discuss something difficult but feel unsure how to begin. CallingIn
+provides a way to take that first step without assuming the other person is
+ready to talk.
 
-CallingIn is a full-stack communication application built with React, Express,
-and MongoDB. It helps people invite someone into a conversation while respecting
-that person's choice to accept, wait, or take space.
+A person writes an invitation, and the recipient chooses whether to accept,
+respond later, or take some space. After acceptance, the two people can open a
+private text conversation. Social Battery lets them share their availability.
 
-**Current status:** Accounts, invitations, private messaging, and Social Battery
-work in the local application. AI Coach controls and the backend foundation are
-built, but real AI generation is not connected. Sprint 5 remains on its own branch
-pending final review and merge approval. Render deployment is being prepared;
-the app is not yet confirmed live. See the
-[deployment guide](doc/sprint-05/render-deployment.md).
+The longer-term vision includes optional AI assistance to help people find the
+words while keeping their own voice. The current app works with messages people
+write themselves. Its AI Coach screen is built, but the live AI connection is
+postponed.
 
-## Table of Contents
+## Mission
 
-- [Project Description](#project-description)
-- [Project Objective and Research Question](#project-objective-and-research-question)
-- [Main Features](#main-features)
-- [Example User Journey](#example-user-journey)
-- [Design and Images](#design-and-images)
-- [Technologies Used](#technologies-used)
-- [Architecture and Database](#architecture-and-database)
-- [Running Locally](#running-locally)
-- [Testing and Quality Checks](#testing-and-quality-checks)
-- [Challenges and Learning Reflection](#challenges-and-learning-reflection)
-- [Known Limitations](#known-limitations)
-- [Future Improvements](#future-improvements)
-- [Personal Writing](#personal-writing)
-- [Project Documentation and Academic Deliverables](#project-documentation-and-academic-deliverables)
-- [Developed By and Usage](#developed-by-and-usage)
+CallingIn's mission is to make meaningful communication easier, help people
+begin conversations they might otherwise avoid, and respect each person's
+boundaries.
 
-## Project Description
+The idea comes from the belief that **we were never meant to carry every burden
+alone**. Sometimes we need someone who knows us, listens to us, or simply sits
+beside us while we are still figuring things out. Reaching out can be difficult,
+and being asked to connect should also leave room to say, “Not right now.”
 
-Starting a conversation can be harder than sending a message. Someone may want
-to reconnect with a friend, express appreciation, offer an apology, or discuss
-something difficult but feel unsure how to begin.
+At its heart, **CallingIn is about helping people find both the words to begin a
+conversation and the human connections that make those conversations meaningful.**
+AI assistance is part of that future vision; a Trusted Circle for human support
+without AI is another idea for later development.
 
-CallingIn gives that first step a clear structure. A person writes an invitation,
-and the recipient decides whether they are ready to connect. Acceptance opens
-access to a private text conversation. Social Battery lets each person share
-whether they are open to conversation, busy, or taking personal space.
+CallingIn is a communication project. It is not intended to diagnose or treat
+mental health conditions or replace professional care.
 
-The longer-term vision includes optional AI assistance to help people find words
-while preserving their own voice. In the current app, people write and send their
-own invitations. AI suggestions are demonstrated only through controlled test
-responses; they are not available from a connected AI service.
+## Main Features
 
-The project emphasizes thoughtful expression, privacy, personal boundaries, and
-human choice. CallingIn is a communication project, not a tool for diagnosing or
-treating mental health conditions.
+### Accounts and Profiles
+
+- Create an account with a display name, email, and password.
+- Sign in, sign out, and show or hide the password while typing.
+- Choose Keep me signed in for up to 90 days of inactivity.
+- Edit the display name and see confirmation when it is saved.
+
+### Conversation Invitations
+
+- Find another registered person by their exact email address.
+- Write an invitation of up to 5,000 characters; some emoji count as two.
+- View Received and Sent invitations, their messages, and their status.
+- Load more invitations when additional results are available.
+- Choose Keep writing or Discard before leaving a written invitation draft.
+
+The recipient decides what happens next:
+
+| Response          | What happens                                              |
+| ----------------- | --------------------------------------------------------- |
+| Accept            | Either person can open their shared private conversation. |
+| Maybe Later       | The invitation stays available for a later decision.      |
+| I need some space | The invitation closes without opening a conversation.     |
+
+A final acceptance or decline cannot be changed afterward. Under the current
+policy, the same two accounts cannot send another invitation to each other.
+The proposed 30-day resend feature remains disabled.
+
+### Private Messaging
+
+- Open a conversation after an invitation has been accepted.
+- Send and read text messages between the two participants.
+- Load older messages and press Refresh messages to check for new replies.
+- Keep an unsent reply or confirm before discarding it when leaving the chat.
+- Keep writing available after supported request errors or session expiry.
+
+The server checks that someone belongs to a conversation before allowing them to
+read or send messages. Private access does not mean end-to-end encryption.
+
+### Social Battery
+
+Users choose and save how available they are for conversation:
+
+- **Open to Conversations:** a full green battery.
+- **Busy:** a half-filled amber battery.
+- **Taking Personal Space:** a low coral battery.
+
+Accepted conversation partners can see the saved status and refresh it manually.
+The status stays until changed. It communicates availability; it does not block
+invitations or messages or automatically decide how someone feels.
+
+### AI Coach — Built Foundation, Future Connection
+
+The invitation form includes Draft from my intent and Refine my message, with
+Natural, Warm, and Direct tone choices. The suggestion-editing flow is covered by
+automated tests using sample responses.
+
+**Real AI generation is not connected.** In the running app, Generate suggestion
+shows an unavailable message and keeps the person's writing. People can still
+write and send their own invitation. OpenAI is the planned provider for future
+integration.
+
+Generating a suggestion never sends an invitation. Sending always requires the
+person to choose **Send invitation**.
+
+## Application Screenshots
+
+These five screenshots show the current application using test accounts.
+
+### Welcome Page
+
+The opening introduces CallingIn and its purpose.
+
+![CallingIn welcome page with its message about beginning meaningful conversations](public/images/profie_page.png)
+
+### Account and Profile
+
+People can change their display name, save it, and sign out.
+
+![CallingIn account showing a saved display name and profile controls](public/images/user_account_page.png)
+
+### Social Battery
+
+The three choices use words and battery fill levels alongside color.
+
+![Social Battery with Open to Conversations, Busy, and Taking Personal Space choices](public/images/social_battery_oage.png)
+
+### Received and Sent Invitations
+
+People can review invitations, see their status, and decide how to respond.
+
+![Received and Sent invitation lists showing response choices and invitation statuses](public/images/invation_page_receved_sent.png)
+
+### Finding Someone and Opening a Conversation
+
+The invitation area includes email lookup and an Open conversation button for an
+accepted invitation. This image shows the invitation screen, not the chat itself.
+
+![Invitation area with Find person and an accepted invitation offering Open conversation](public/images/initaion_page_accpted.png)
+
+## Technologies Used
+
+| Area                 | Technologies                                                          |
+| -------------------- | --------------------------------------------------------------------- |
+| Frontend             | React 19, JavaScript, HTML, CSS, Vite, Fetch API                      |
+| Backend              | Node.js 26, Express 5                                                 |
+| Database             | MongoDB Atlas and the native MongoDB driver                           |
+| Sign-in sessions     | express-session and connect-mongo                                     |
+| Password storage     | Salted scrypt hashes                                                  |
+| Code checks          | ESLint, Prettier, TypeScript checking JavaScript with JSDoc           |
+| Testing              | Node's test runner, Playwright, axe-core                              |
+| Development workflow | Git, GitHub, GitHub Actions, Husky, lint-staged                       |
+| Coding assistance    | Codex for approved implementation; Claude for independent review      |
+| Planned hosting      | Render, with deployment preparation completed and live checks pending |
+
+The application is written in JavaScript. TypeScript checks the source without
+converting it or producing extra code files. MongoDB stores sessions as well as
+application data, so signing in does not depend on an in-memory session store.
+
+## Personal Writing
+
+### If Words Had a Soul and the Right to Choose
+
+While developing CallingIn, I was inspired to write _If Words Had a Soul and the
+Right to Choose_. Working on the project encouraged me to reflect on how words
+carry meaning, affect people, and shape conversations.
+
+My ebook explores the meaning we give words, the emotions they awaken, and how
+they can stay with someone long after a conversation ends. Through personal
+stories and philosophical reflections, I consider the difference between what
+we intend to say and what another person hears.
+
+The book and CallingIn share an interest in thoughtful communication. The book
+reflects on the effect of words; CallingIn gives people a way to begin a
+conversation while respecting another person's readiness to respond.
+
+<p>
+  <img src="public/images/front_book_cover.png" alt="Front cover of If Words Had a Soul and the Right to Choose, by SKA" width="220">
+  <img src="public/images/backcover_final_Words_Witha_Soul%20_ortex.png" alt="Back cover describing the book's reflections on words, emotions, and their lasting effects" width="220">
+</p>
+
+- [Read or download the full ebook (PDF)](doc/ebook/If_Words_Had_a_Soul_and_the_Right_to_Choose.pdf).
+- [View the ebook on Payhip](https://payhip.com/b/htFDl).
+
+The full PDF is shared here with my permission. The book remains © 2026 SKA;
+all rights reserved.
 
 ## Project Objective and Research Question
 
-The software objective is to build and explain a working communication journey:
-create an account, invite someone, respect their response, and exchange private
-messages after acceptance.
+The software goal is to build a complete communication journey: create an
+account, invite someone, respect their response, and exchange messages after
+acceptance.
 
 The original research question is:
 
 > How can Generative AI assist individuals in initiating meaningful interpersonal
 > conversations while preserving authenticity and emotional intent?
 
-The current work provides a foundation for exploring that question. Because live
-AI integration is postponed, it does not establish the quality of real AI output
-or demonstrate that AI improves communication. The research account also examines
-the development process, design decisions, testing, and learning through work
-with coding assistants.
-
-## Main Features
-
-### Accounts and Profiles
-
-- Create an account with a display name, email address, and password.
-- Sign in and sign out, with Show password / Hide password controls.
-- Optionally stay signed in for up to 90 days of inactivity.
-- Edit the display name; email and password editing are not implemented.
-- Store password hashes and keep login sessions in MongoDB.
-- Show validation, sign-in errors, and session-expiry guidance.
-
-New passwords must contain 8–18 characters, no whitespace, and must not include
-the full account email address. Existing accounts retain compatible sign-in
-support for their original passwords, up to 128 characters. This is the current
-project policy, not a claim of production security readiness.
-
-### Conversation Invitations
-
-- Find a registered person using their exact CallingIn email address.
-- Write and send an invitation containing up to 5,000 JavaScript text units
-  after trimming; some emoji count as two.
-- Browse Received and Sent invitations, with more results available in pages.
-- See the participant's name and invitation status.
-- Confirm before discarding written invitation text.
-- Keep written text available after supported errors or session expiry.
-- Prevent duplicate invitations between the same two accounts under the current
-  default policy.
-
-Recipients have three choices:
-
-| Choice            | What happens                                                   |
-| ----------------- | -------------------------------------------------------------- |
-| Accept            | Either participant can open their shared private conversation. |
-| Maybe Later       | The invitation remains available for a later decision.         |
-| I need some space | The invitation closes without opening a conversation.          |
-
-Final acceptance or decline is protected from later changes. A recipient is not
-required to respond or to connect later.
-
-### Private One-to-One Messaging
-
-- Open a shared conversation from an accepted invitation.
-- Send and read text messages between its two participants.
-- Load older messages and manually refresh for new messages.
-- Keep an unsent reply when choosing Keep writing.
-- Confirm before discarding a reply when returning to invitations or the account.
-- Retain reply text through supported request errors and session expiry.
-
-The backend checks participation on every message-history and send request.
-Private means access is restricted to the participants; messages are not
-end-to-end encrypted.
-
-### Social Battery
-
-Users choose and explicitly save one of three availability states:
-
-- **Open to Conversations** — full green battery.
-- **Busy** — half-filled amber battery.
-- **Taking Personal Space** — low coral battery.
-
-Accepted conversation partners can view the saved status and refresh it manually.
-The status remains until changed, and accounts without a choice show Not set.
-Words and fill levels accompany the colors. Social Battery does not automatically
-assess emotions or block invitations and messages.
-
-### AI Coach Foundation — Real Generation Postponed
-
-The invitation form includes optional controls for:
-
-- **Draft from my intent** or **Refine my message**.
-- **Natural**, **Warm**, or **Direct** tone.
-- Generating, editing, applying, or keeping a suggestion in controlled tests.
-- Preserving the original writing and confirming before replacing changed text.
-
-The normal application has no real AI provider connected. Generate suggestion
-shows an unavailable message while preserving the user's writing. OpenAI remains
-the planned provider; model selection, privacy details, spending controls, and
-real-output evaluation are future work.
-
-Only **Send invitation** sends an invitation. Requesting a suggestion never sends
-it automatically. Test suggestions are samples, not results from a live AI call.
+Since real AI integration is postponed, this project does not yet answer whether
+AI suggestions preserve meaning or improve communication. The research paper
+will also examine the development process, design decisions, testing, challenges,
+and learning while working with coding assistants.
 
 ## Example User Journey
 
@@ -174,73 +228,26 @@ it automatically. Test suggestions are samples, not results from a live AI call.
 For a local demonstration, use two dedicated test accounts in separate browser
 sessions. Register them through the app; credentials are not published here.
 
-## Design and Images
-
-The images below record the design journey. **They are concepts and wireframes,
-not screenshots proving that every pictured feature is implemented.** Some show
-Trusted Circle or paid features that remain outside the working application.
-Current application screenshots will be added for the final feature walkthrough.
-
-### Original Interface Concept
-
-![Original CallingIn interface concept](public/images/callingin_concept.png)
-
-### Original Wireframe
-
-![Original CallingIn application wireframe](public/images/figma_wire_frame.png)
-
-### Updated Social Battery Concept
-
-![CallingIn design concept with horizontal Social Battery icons](public/images/social-battery-horizontal.png)
-
-### Updated Communication Flow
-
-![CallingIn communication flow wireframe](public/images/communication-flow-wireframe.png)
-
-## Technologies Used
-
-| Area                   | Technologies                                                     |
-| ---------------------- | ---------------------------------------------------------------- |
-| Frontend               | React 19, JavaScript, HTML, CSS, Vite, Fetch API                 |
-| Backend                | Node.js 26, Express 5, JavaScript with JSDoc                     |
-| Database               | MongoDB Atlas, using the native MongoDB driver                   |
-| Authentication         | express-session, connect-mongo, salted scrypt password hashes    |
-| Code checks            | ESLint, Prettier, TypeScript checking JavaScript with checkJs    |
-| Automated testing      | Node's test runner, Playwright, axe-core                         |
-| Workflow               | Git, GitHub, GitHub Actions, Husky, lint-staged                  |
-| Development assistance | Codex for approved implementation; Claude for independent review |
-
-Application source remains JavaScript. TypeScript checks it without generating
-code. Passport.js is not used in this implementation. No OpenAI SDK or live
-provider is connected.
-
 ## Architecture and Database
 
-The application has three main parts:
+The React frontend displays the interface and sends requests to the Express
+backend. The backend checks input, sessions, and permissions before reading or
+writing MongoDB data. The browser does not connect directly to the database.
 
-1. **React frontend:** Displays accounts, invitations, conversations, and Social
-   Battery. It sends requests to the backend using the Fetch API.
-2. **Express backend:** Validates requests, manages sessions, checks permissions,
-   and applies the invitation and messaging rules.
-3. **MongoDB:** Stores the data used by the backend. The browser never connects
-   directly to the database.
+| Collection    | Stores                                                                       |
+| ------------- | ---------------------------------------------------------------------------- |
+| users         | Account details, password hashes, and optional Social Battery status.        |
+| sessions      | Login sessions and their expiry.                                             |
+| invitations   | Sender, recipient, invitation message, status, and response time.            |
+| conversations | The shared room for an accepted invitation.                                  |
+| messages      | The messages in a conversation, with sender and time recorded by the server. |
 
-| Collection    | Purpose                                                               |
-| ------------- | --------------------------------------------------------------------- |
-| users         | Account details, password hashes, and optional Social Battery status. |
-| sessions      | Server-side login sessions and their expiry.                          |
-| invitations   | Sender, recipient, invitation text, status, and response timing.      |
-| conversations | The shared room linked to an accepted invitation.                     |
-| messages      | Conversation messages with server-controlled sender and timestamps.   |
+Frontend folders group the account, invitation, conversation, Social Battery, and
+Coach features. Backend routes are brought together in [app.js](backend/src/app.js),
+with startup handled by [lifecycle.js](backend/src/lifecycle.js).
 
-The deferred resend implementation also includes separate pair-tracking storage
-and migration code. It is not activated by the normal default configuration.
-Do not run its migration as part of ordinary setup.
-
-Feature code is organized under `frontend/src/account/`, `invitations/`,
-`conversations/`, `social-battery/`, and `coach/`. Backend routes are assembled in
-[app.js](backend/src/app.js); database and startup coordination live in
-[database.js](backend/src/database.js) and [lifecycle.js](backend/src/lifecycle.js).
+Resend-related storage and migration code are prepared but remain inactive.
+No migration is needed for ordinary local setup or the planned demo deployment.
 
 ## Running Locally
 
@@ -311,46 +318,48 @@ Keep both terminals running. Stop each server with **Ctrl+C** when finished.
 
 ## Testing and Quality Checks
 
-Testing combines automated checks, independent code review, and manual use of
-the application. Each provides different evidence.
+### Automated Checks
 
-| Check                | What it tells us                                                                                                                       |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| ESLint and typecheck | Detect coding-rule violations and inconsistent data use.                                                                               |
-| Backend tests        | Exercise accounts, invitations, conversations, messages, battery, Coach handling, and deferred resend behavior with simulated storage. |
-| Playwright and axe   | Test browser interactions and common accessibility issues using mocked API responses.                                                  |
-| npm audits           | Check dependency packages for known security vulnerabilities.                                                                          |
-| Human walkthrough    | Checks the actual interface and interactions reported by the person testing it.                                                        |
+- **ESLint and type checks** look for coding mistakes and inconsistent data use.
+- **Backend tests** cover accounts, invitations, messaging, Social Battery, Coach
+  handling, and deferred resend behavior using simulated database storage.
+- **Playwright** tests browser interactions using sample API responses.
+- **Axe** checks rendered pages for common accessibility problems.
+- **npm audit** checks installed packages for known security vulnerabilities.
 
-### Recorded Results
+The [November 30 Render review](doc/sprint-05/quality-review-2026-11-30.md)
+independently records **330 passing backend tests** and **122 passing browser
+tests**, including axe scans. Backend coverage was **100% of lines and functions**
+and **98.04% of branches**. Lint, formatting, types, and a fresh build also passed.
+It found no code blockers for a first controlled deployment, with hosted checks
+still required. These results do not prove that every possible scenario works.
 
-- The [November 30 Claude review](doc/sprint-05/quality-review-2026-11-30.md)
-  records **319 passing backend tests**, **100% line and function coverage**, and
-  **97.97% branch coverage**, plus formatting and a scratch build. It found no
-  blockers within its reviewed scope. Lint and typecheck showed no errors, but
-  their exit codes were not captured in that review.
-- After the review, I reported that lint, typecheck, Playwright, and all three
-  dependency audits passed, with **zero vulnerabilities reported**. These were
-  commands I ran; the complete outputs and browser-test count were not archived
-  in the review report.
-- In the November 30 **Chrome walkthrough on my computer**, I reported successful
-  keyboard sign-in and sign-out, sign-in error recovery, Social Battery saving
-  and reload persistence, invitation and reply discard choices, two-way messaging,
-  and Coach unavailable handling without losing text. Tabbing reached lower
-  controls at 200% zoom; a narrow computer window needed no sideways scrolling.
-  Details and limitations are in the
-  [Sprint 5 progress notes](doc/sprint-05/sprint-05-progress.md#november-30--user-reported-chrome-manual-walkthrough).
-- The earlier [November 3 live report](doc/sprint-04/live-verification-2026-11-03.md)
-  records **101 live assertions** against the running app and MongoDB at that
-  earlier checkpoint. It is historical evidence, not a new run for Sprint 5.
+I separately reported that the three dependency audits returned **zero
+vulnerabilities**. They were not rerun in the later Render review.
 
-Coverage measures executed code, not correctness. Mocked browser tests do not
-verify live MongoDB, real AI output, or complete accessibility. No frontend
-coverage percentage has been measured.
+### Manual Testing
 
-### Run the Checks
+On November 30, I tested CallingIn in Chrome on my computer and reported that:
 
-From the repository root:
+- Keyboard sign-in, sign-out, and sign-in error recovery worked.
+- Social Battery could be selected, saved, and retained after a page reload.
+- Keep writing and Discard worked for invitation and conversation drafts.
+- Two accounts could exchange messages in both directions.
+- The Coach unavailable message kept the text I had written.
+- Tabbing reached lower controls at 200% zoom.
+- A narrow browser window remained usable without sideways scrolling.
+
+These are my reported observations, recorded in the
+[Sprint 5 progress notes](doc/sprint-05/sprint-05-progress.md#november-30--user-reported-chrome-manual-walkthrough).
+Screen-reader, Safari, and actual-phone testing remain unverified.
+
+An earlier [live test report](doc/sprint-04/live-verification-2026-11-03.md)
+records 101 assertions against the running application and MongoDB at the
+November 3 checkpoint. It is separate from the later tests using simulated data.
+
+### Running the Checks
+
+From the project root:
 
 ```bash
 npm run lint
@@ -363,30 +372,25 @@ npm --prefix frontend audit
 npm --prefix backend audit
 ```
 
-The audits need internet. Browser tests require the project's Chromium setup;
-see the [browser and accessibility guide](doc/sprint-03/browser-accessibility-testing.md).
-They run separately from the local demonstration and do not need Atlas credentials.
+Audits need internet. The browser suite requires Chromium; see the
+[browser testing guide](doc/sprint-03/browser-accessibility-testing.md).
+Automated tests do not require private Atlas credentials or a live AI connection.
 
-For a build that preserves the older tracked `frontend/dist` files:
+For a build into a dedicated temporary output folder:
 
 ```bash
 npm --prefix frontend run build -- --outDir /private/tmp/callingin-review-build --emptyOutDir
 ```
 
-Use that directory only as dedicated scratch output. The older tracked build
-remains pending cleanup; use the development servers above for the current demo.
-`npm run check` runs lint, formatting, typecheck, backend tests, and the normal
-build, which writes to `frontend/dist`. It does not include Playwright or audits.
+The older tracked `frontend/dist` files still await cleanup. The Render build uses
+`frontend/build` instead. See the [deployment guide](doc/sprint-05/render-deployment.md)
+for the build command and checks to perform once the service is online.
 
-GitHub Actions runs the quality checks on configured pushes and pull requests.
-A workflow existing in the repository is not proof that the latest hosted run
-passed or that branch protection requires it.
+Axe and manual testing remain our accessibility approach. The JSX accessibility
+lint plugin is deferred because it does not officially support our ESLint 10
+setup. Snyk is an optional future tool.
 
-Axe is already part of the browser suite. The JSX accessibility lint plugin stays
-deferred until it officially supports ESLint 10. Snyk is an optional future
-security tool, not part of the current checks. Manual testing remains necessary.
-
-## Challenges and Learning Reflection
+## Learning Reflection
 
 Working with coding agents was new to me. At first, I was excited by how much
 an agent could produce, but I sometimes lost track of the changes and did not
@@ -405,8 +409,7 @@ made these details concrete. Codex assisted with approved implementation and
 Claude supplied independent review, while I remained responsible for choices
 and approval. For future projects, I want to understand the workflow earlier,
 keep documentation easier to navigate, and evaluate future AI suggestions for
-meaning, tone, and user control. I have not measured productivity gains or proved
-that this workflow improves learning; this reflection describes my experience.
+meaning, tone, and user control. These are personal observations; I have not measured productivity or learning gains.
 
 This summary draws on the dated [project journey](doc/project-journey.md).
 The research paper will expand on the process, evidence, challenges, and future
@@ -414,26 +417,23 @@ ideas rather than treating personal impressions as measured research findings.
 
 ## Known Limitations
 
-- **No real AI generation:** The Coach foundation is built, but the real provider
-  connection and output evaluation remain unfinished and postponed to avoid costs.
-- **Resending remains disabled:** The 30-day-after-decline code and migration
-  preparation exist, but live rehearsal, migration, and activation are deferred.
-  The normal policy still allows only one invitation per account pair.
-- **Manual refresh:** New messages and a partner's battery status do not appear
-  through automatic real-time delivery.
-- **Drafts are temporary:** Unsent writing stays in page memory, not persistent
-  browser storage. Reloading or closing the page can lose it.
-- **Limited accessibility evidence:** The Chrome walkthrough and axe scans do not
-  establish full accessibility. VoiceOver/screen-reader, Safari, and actual-phone
-  checks remain unverified; the zoom test only confirmed reachability of controls.
-- **Local demonstration scope:** Rate-limit counters are process-local. Shared
-  limits, proxy settings, login recovery trade-offs, and hosting protections need
-  further review before deployment.
-- **Remaining live verification gaps:** Database restart, raw validator/index,
-  backup, natural session-expiry, and other scenarios remain limited as described
-  in the dated reports. Reload persistence is not proof of restart recovery.
-- **No end-to-end encryption, attachments, group chats, voice/video calls, read
-  receipts, or password reset.**
+- **AI is not connected.** The app cannot produce real AI-written suggestions yet.
+- **Resending is disabled.** The 30-day-after-decline feature needs a separate
+  database rehearsal and activation before it can be used.
+- **Messages refresh manually.** There are no live updates, typing indicators,
+  read receipts, or attachments.
+- **Unsent drafts are temporary.** Reloading or closing the page can lose them.
+- **Testing has limits.** Automated tests and the Chrome walkthrough do not
+  establish full accessibility. Additional browser, screen-reader, device,
+  database-restart, backup, and session-expiry checks remain documented in the
+  dated reports.
+- **Hosting is not yet verified.** Render sign-in, cookies, and visitor separation
+  for request limits need checking after deployment. Request-limit counters reset
+  on restart and are not shared across multiple backend instances.
+- **Account recovery is not implemented.** Email/password editing, password reset,
+  and Google sign-in remain future work.
+- **Messages are not end-to-end encrypted.** The app also has no group chats,
+  voice/video calls, or automatic emotion assessment.
 
 ## Future Improvements
 
@@ -456,29 +456,16 @@ A memoir-writing assistant or a separate Trusted Circle application are addition
 personal ideas for later exploration. These are possibilities, not implemented
 features or promised delivery dates.
 
-## Personal Writing
+## Design Journey
 
-### If Words Had a Soul and the Right to Choose
+The earlier concepts and wireframes show how the idea developed. They include
+features outside the current app, such as Trusted Circle and paid offerings.
+They should be read as design explorations rather than application screenshots.
 
-My ebook explores the meaning we give words, the emotions they awaken, and how
-they can stay with someone long after a conversation ends. Through personal
-stories and philosophical reflections, I consider the difference between what
-we intend to say and what another person hears.
-
-The book and CallingIn share an interest in thoughtful communication. The book
-reflects on the effect of words; CallingIn gives people a way to begin a
-conversation while respecting another person's readiness to respond.
-
-<p>
-  <img src="public/images/front_book_cover.png" alt="Front cover of If Words Had a Soul and the Right to Choose, by SKA" width="260">
-  <img src="public/images/backcover_final_Words_Witha_Soul%20_ortex.png" alt="Back cover describing the book's reflections on words, emotions, and their lasting effects" width="260">
-</p>
-
-- [Read or download the full ebook (PDF)](doc/ebook/If_Words_Had_a_Soul_and_the_Right_to_Choose.pdf).
-- [View the ebook on Payhip](https://payhip.com/b/htFDl).
-
-The full PDF is shared here with my permission. The book remains © 2026 SKA;
-all rights reserved.
+- [Original interface concept](public/images/callingin_concept.png).
+- [Original wireframe](public/images/figma_wire_frame.png).
+- [Horizontal Social Battery concept](public/images/social-battery-horizontal.png).
+- [Updated communication flow](public/images/communication-flow-wireframe.png).
 
 ## Project Documentation and Academic Deliverables
 
