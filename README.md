@@ -488,6 +488,13 @@ CallingIn and develop additional skills that help agents verify their claims,
 audit their work, and respect established project decisions. Saved notes and
 skills would support that process, while I would still need to check the results.
 
+Toward the end of CallingIn, I began learning how to coordinate work in parallel.
+While I worked on deploying the application to Render, Codex prepared the
+presentation using two earlier decks I provided as examples. I remained
+responsible for reviewing the results and deciding what represented my project.
+This experience helped me think more carefully about dividing responsibilities
+while staying involved in the work.
+
 Perhaps the most meaningful lesson was realizing that I did not need to have all
 the answers, but I needed to learn how to ask better questions. I learned that
 trusting AI does not mean accepting everything it produces, and that questioning
@@ -503,11 +510,6 @@ alongside AI.
 I still have much to learn, and that is what makes this experience so exciting.
 CallingIn is not just the application I built; it is the beginning of a different
 way of learning, creating, and thinking.
-
-The dated [project journey](doc/project-journey.md) records earlier experiences
-along the way. The research paper will expand on this personal reflection and
-the project's documented development and testing. I have not measured changes
-in productivity, learning, or token costs.
 
 ## Known Limitations
 
