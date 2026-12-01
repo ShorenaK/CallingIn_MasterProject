@@ -2,6 +2,7 @@
 node_modules/
 dist/
 dist-ssr/
+frontend/build/
 coverage/
 
 # Local configuration and secrets

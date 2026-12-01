@@ -7,6 +7,8 @@ import { requireConversation } from './conversation-access.js';
 import { sendMessage, listMessages } from './messages.js';
 import { createMessageRateLimiter } from './message-rate-limit.js';
 import express from 'express';
+import { serveFrontend } from './hosting.js';
+import { createCoachRouter } from './ai-coach.js';
 import { register } from './registration.js';
 import { login, logout, currentUser, updateProfile } from './authentication.js';
 import { createLoginRateLimiter } from './login-rate-limit.js';
@@ -23,18 +25,15 @@ import { openConversation } from './conversation-opening.js';
 
 import { respondToInvitation } from './invitation-response.js';
 
-const accountRoutes = ['/api/users', '/api/invitations', '/api/conversations'];
+const accountRoutes = [
+  '/api/users',
+  '/api/invitations',
+  '/api/conversations',
+  '/api/ai-coach',
+];
 
-/**
- * Startup prepares database-backed sessions before handing middleware to this
- * synchronous app factory. Tests can supply controlled middleware without Atlas.
- * Both protections are required together; partial configuration is an error.
- * Omitting both preserves the existing registration/health-only application
- * for isolated use. Production startup supplies both.
- * @param {import('mongodb').Db} [db]
- * @param {{sessionMiddleware: import('express').RequestHandler, requestProtection: import('express').RequestHandler}} [authentication]
- */
-export function createApp(db, authentication) {
+/** @param {{sessionMiddleware: import('express').RequestHandler, requestProtection: import('express').RequestHandler} | undefined} authentication */
+function validateAuthentication(authentication) {
   if (
     authentication &&
     (typeof authentication.sessionMiddleware !== 'function' ||
@@ -44,11 +43,27 @@ export function createApp(db, authentication) {
       'Authentication requires session and request protection middleware.',
     );
   }
+}
+
+/**
+ * Startup prepares database-backed sessions before handing middleware to this
+ * synchronous app factory. Tests can supply controlled middleware without Atlas.
+ * Both protections are required together; partial configuration is an error.
+ * Omitting both preserves the existing registration/health-only application
+ * for isolated use. Production startup supplies both.
+ * @param {import('mongodb').Db} [db]
+ * @param {{sessionMiddleware: import('express').RequestHandler, requestProtection: import('express').RequestHandler}} [authentication]
+ * @param {import('./ai-coach-provider.js').CoachOptions} [coach]
+ * @param {import('./hosting.js').HostingOptions} [hosting]
+ */
+export function createApp(db, authentication, coach, hosting = {}) {
+  validateAuthentication(authentication);
   const app = express();
+  app.set('trust proxy', hosting.trustProxyHops ?? false);
   app.locals.db = db;
 
   // Reject untrusted API writes before reading their JSON bodies or
-  // accessing session storage. No CORS or proxy trust is enabled here.
+  // accessing session storage. CORS stays off; hosting explicitly selects proxy trust.
   if (authentication)
     app.use(['/api/auth', ...accountRoutes], authentication.requestProtection);
   app.use(express.json({ limit: '16kb' }));
@@ -68,6 +83,7 @@ export function createApp(db, authentication) {
     app.get('/api/auth/me', currentUser);
     app.patch('/api/auth/me', updateProfile);
     app.use(accountRoutes, authentication.sessionMiddleware, requireAccount);
+    app.use('/api/ai-coach', createCoachRouter(coach));
     app.get('/api/users/me/social-battery', readBattery);
     app.patch('/api/users/me/social-battery', saveBattery);
     app.get(
@@ -97,6 +113,7 @@ export function createApp(db, authentication) {
     );
   }
 
+  serveFrontend(app, hosting.frontendDirectory);
   app.use(handleError);
   return app;
 }

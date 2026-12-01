@@ -3,8 +3,8 @@ import { rateLimit } from 'express-rate-limit';
 /**
  * Bound expensive registration hashing before the handler runs. Every attempt
  * counts, including successes; clients sharing a public IP share this quota.
- * Like the login limiter, this uses process-local counters and leaves proxy
- * trust disabled. Multiple backend processes require a shared limiter store.
+ * Like the login limiter, this uses process-local counters; hosting explicitly
+ * configures proxy trust. Multiple backend processes require a shared store.
  * @returns {import('express-rate-limit').RateLimitRequestHandler}
  */
 export function createRegistrationRateLimiter() {
