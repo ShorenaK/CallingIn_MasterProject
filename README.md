@@ -21,7 +21,7 @@ CallingIn is my Fall 2026 project for **CS 8674 – Project Course** in the
 - [Application Design and Communication Flow](#application-design-and-communication-flow)
 - [Technologies Used](#technologies-used)
 - [Personal Writing and Ebook](#personal-writing)
-- [Project Objective and Research Question](#project-objective-and-research-question)
+- [Project Objective and Research Focus](#project-objective-and-research-focus)
 - [Example User Journey](#example-user-journey)
 - [Architecture and Database](#architecture-and-database)
 - [Running Locally](#running-locally)
@@ -249,21 +249,22 @@ conversation while respecting another person's readiness to respond.
 The full PDF is shared here with my permission. The book remains © 2026 SKA;
 all rights reserved.
 
-## Project Objective and Research Question
+## Project Objective and Research Focus
 
-The software goal is to build a complete communication journey: create an
-account, invite someone, respect their response, and exchange messages after
-acceptance.
+CallingIn's software goal is to support a complete communication journey:
+creating an account, inviting someone, respecting their response, and exchanging
+messages after acceptance.
 
-The original research question is:
+The research paper examines my experience learning to develop software alongside
+LLM-based coding agents. CallingIn provides the practical setting for exploring
+how I directed Codex and Claude, established guardrails with Professor Albert
+Lionelle's guidance, reviewed generated work, managed context and token use, and
+remained responsible for decisions.
 
-> How can Generative AI assist individuals in initiating meaningful interpersonal
-> conversations while preserving authenticity and emotional intent?
-
-Since real AI integration is postponed, this project does not yet answer whether
-AI suggestions preserve meaning or improve communication. The research paper
-will also examine the development process, design decisions, testing, challenges,
-and learning while working with coding assistants.
+The paper brings together documented development and testing evidence with my
+personal reflections, challenges, and ideas for future projects. It also
+considers how this experience influenced my thinking and communication. Personal
+observations are distinguished from measured findings.
 
 ## Example User Journey
 
