@@ -26,6 +26,7 @@ CallingIn is my Fall 2026 project for **CS 8674 – Project Course** in the
 - [Architecture and Database](#architecture-and-database)
 - [Running Locally](#running-locally)
 - [Testing and Quality Checks](#testing-and-quality-checks)
+- [Challenges](#challenges)
 - [Learning Reflection](#learning-reflection)
 - [Known Limitations](#known-limitations)
 - [Future Improvements](#future-improvements)
@@ -440,6 +441,27 @@ Axe and manual testing remain our accessibility approach. The JSX accessibility
 lint plugin is deferred because it does not officially support our ESLint 10
 setup. Snyk is an optional future tool.
 
+## Challenges
+
+### Render Deployment
+
+Deploying CallingIn on Render became another challenge near the end of the
+project. I had difficulties getting the application online, even though it
+already worked locally. Reaching the point where I could share a live link was
+an important moment for me. It reminded me that building an application and
+making it available to other people involve different kinds of work. I want to
+explain the specific difficulties and what helped me resolve them in the
+research paper.
+
+### GitHub Actions Quality Checks
+
+Failed quality checks in GitHub Actions were another challenge. We ran the
+workflow many times while working through the issues. Reviewing failed checks
+and repeating the process became part of bringing the project toward completion.
+
+The specific failures, fixes, and lessons from these challenges will be expanded
+in the research paper.
+
 ## Learning Reflection
 
 ### More Than Building an Application
@@ -495,16 +517,6 @@ presentation using two earlier decks I provided as examples. I remained
 responsible for reviewing the results and deciding what represented my project.
 This experience helped me think more carefully about dividing responsibilities
 while staying involved in the work.
-
-### Challenges — Deploying on Render
-
-Deploying CallingIn on Render became another challenge near the end of the
-project. I had difficulties getting the application online, even though it
-already worked locally. Reaching the point where I could share a live link was
-an important moment for me. It reminded me that building an application and
-making it available to other people involve different kinds of work. I want to
-explain the specific difficulties and what helped me resolve them in the
-research paper.
 
 ### What I Take Forward
 
