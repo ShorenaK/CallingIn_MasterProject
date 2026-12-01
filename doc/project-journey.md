@@ -17,7 +17,7 @@ I want to learn as I build. The agent should guide me with clear explanations
 and commands, and let me run the commands myself unless I explicitly ask it
 to run them.
 
-## October 13, 2026 — Sprint 01 documentation organization
+## Sprint 01 documentation organization
 
 - **Work:** Sprint 01 documentation was organized in the sprint branch working
   folder. Commands and testing notes received Sprint 01 names. The duplicate
@@ -35,7 +35,7 @@ to run them.
 - **Next:** Review the documents, run checks, commit and push the approved work,
   then finish the sprint merge while preserving shared records on main.
 
-## October 13, 2026 — Sprint 01 merge review
+## Sprint 01 merge review
 
 - **Work:** Resolved documentation rename and content conflicts, retained shared
   main records, and added Prettier and ESLint fix commands to the daily guide.
@@ -44,7 +44,7 @@ to run them.
 - **Git status:** Merge is being reviewed; its final commit and push remain pending.
 - **Next:** Record final check results, then commit and push the reviewed merge.
 
-## October 13, 2026 — Learning to work with LLM agents
+## Learning to work with LLM agents
 
 ### Excitement and uncertainty
 
@@ -137,7 +137,7 @@ then reported zero known vulnerabilities. Lint, formatting, both backend tests,
 and the frontend build passed after that update. The dependency fix and the
 current documentation updates are still uncommitted at the time of this entry.
 
-## October 16, 2026 — Sprint 02: Learning to review the agents' work
+## Sprint 02: Learning to review the agents' work
 
 ### From building features to checking how we build
 
@@ -252,7 +252,7 @@ professor, and choose remaining quality improvements before continuing account
 features. Sprint 02 is ongoing. This journey entry is on main as a project-wide
 record; it does not merge the Sprint 02 implementation into main.
 
-## October 17, 2026 — Sprint 02: Defining our three-role team
+## Sprint 02: Defining our three-role team
 
 I decided to make the responsibilities of my human-and-AI team explicit. I am
 the project owner and developer; Codex is my primary implementation assistant;
@@ -293,7 +293,7 @@ The agreement is documented in README on main and in the Sprint 02 checkout.
 This reflection is recorded on main, preserving the October 16 entry. Sprint 02
 remains ongoing; this documentation update does not merge implementation work.
 
-## October 17, 2026 — One-time delegation of Git submissions
+## One-time delegation of Git submissions
 
 After defining the team responsibilities, I explicitly asked Codex to handle
 staging, commits, and pushes for this occasion only. This was a limited exception
@@ -320,7 +320,7 @@ it does not mean that I personally executed every command. This note records
 that decision and the verified outcome, not a measured claim about time saved.
 The new journal entry itself has not been staged, committed, or pushed by Codex.
 
-## October 17, 2026 — Sprint 02: Preserving context beyond the chat
+## Sprint 02: Preserving context beyond the chat
 
 As this conversation became longer, I asked what would happen if I closed it
 or deleted it and started a new session. I did not want important decisions,
@@ -375,7 +375,7 @@ them as the only record of this conversation.
 This reflection is a new documentation edit on main. The memory files are
 already pushed, but this new journey entry is not yet staged, committed, or pushed.
 
-## November 2, 2026 — Sprint 3 review and deciding what comes next
+## Sprint 3 review and deciding what comes next
 
 I want to finish Sprint 3 and begin Sprint 4, but I also want a clear record of
 what is complete and what still needs attention. I asked for one shared list
@@ -430,7 +430,7 @@ this workflow and am not treating the review as research proof of effectiveness.
 My next step is to assess the verified fixes and remaining checks, then approve
 the closeout and Sprint 4 scope separately.
 
-## November 2, 2026 — Closing Sprint 3 with explicit carry-over work
+## Closing Sprint 3 with explicit carry-over work
 
 After the focused review confirmed both frontend fixes, I approved the small
 keyboard-focus improvement and asked for the human keyboard test to remain on
@@ -452,7 +452,7 @@ step is to define Sprint 4 from the actual plan and explicitly include its
 carried checks, rather than treating every deferred idea as a new sprint commitment.
 No branch deletion or production deployment is part of this closeout.
 
-## November 3, 2026 — Sprint 4: From a private room to a working conversation
+## Sprint 4: From a private room to a working conversation
 
 I asked to continue with Sprint 4 and to leave the completed Sprint 3 work alone.
 We restored the saved handoff and checked the actual branch and files before
@@ -536,7 +536,7 @@ main. This journey entry and the latest memory save are local documentation
 changes awaiting their own Git approval; no merge was performed while recording
 this experience.
 
-## November 4, 2026 — Sprint 5: A special final feature stage
+## Sprint 5: A special final feature stage
 
 AI Coach feels like a special step for me because it is the final major feature
 stage of the planned CallingIn MVP. Accounts, invitations, conversations, and
@@ -589,19 +589,3 @@ answers have been invented. AI Coach is still planning only, and I want to keep
 working one explained and approved step at a time. I have not measured research
 benefits, time savings, or token savings from this process. This reflection is a
 curated account of the discussion, not a full transcript archive.
-
-## Weekly entry template
-
-Copy this section for each update and replace the placeholders.
-
-### YYYY-MM-DD — Sprint NN: short topic
-
-- **Work:** What I completed this week.
-- **Learning:** What I learned or a problem I solved.
-- **Verification:** Checks actually run and their results; remaining checks.
-- **Git status:** Branch, commit/push/merge outcomes actually confirmed.
-- **Next:** My next small step or question for the advisor.
-- **Experience:** What I felt, what confused me, and what helped me understand.
-- **Agent use:** Tool, task delegated, approval given, and actions I ran myself.
-- **Time and tokens:** Measured values if available; otherwise, a clearly labeled
-  personal estimate or observation.
