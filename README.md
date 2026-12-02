@@ -99,7 +99,7 @@ direction for future development and evaluation.
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Live application                                   | [Open CallingIn](https://callingin-masterproject.onrender.com/)                                                               |
 | GitHub repository                                  | [CallingIn](https://github.com/ShorenaK/CallingIn_MasterProject)                                                              |
-| Research paper                                     | Planned for December 1, 2026 — [working notes](doc/research-paper-notes.md).                                                  |
+| Research paper                                     | [Read the first draft (PDF)](doc/CallingIn_Research_Paper_First_Draft.pdf) · [Working notes](doc/research-paper-notes.md)     |
 | Presentation deck                                  | [View the presentation](https://docs.google.com/presentation/d/15nzKAY4xDQGUjBMIm_a19WvKMEbe93wyT8amU9Iodi8/edit)             |
 | Ebook: If Words Had a Soul and the Right to Choose | [Read the full PDF](doc/ebook/If_Words_Had_a_Soul_and_the_Right_to_Choose.pdf) · [View on Payhip](https://payhip.com/b/htFDl) |
 
@@ -467,24 +467,35 @@ setup. Snyk is an optional future tool.
 
 ## Challenges
 
-### Render Deployment
-
-Deploying CallingIn on Render became another challenge near the end of the
-project. I had difficulties getting the application online, even though it
-already worked locally. Reaching the point where I could share a live link was
-an important moment for me. It reminded me that building an application and
-making it available to other people involve different kinds of work. I want to
-explain the specific difficulties and what helped me resolve them in the
-research paper.
-
 ### GitHub Actions Quality Checks
 
-Failed quality checks in GitHub Actions were another challenge. We ran the
-workflow many times while working through the issues. Reviewing failed checks
-and repeating the process became part of bringing the project toward completion.
+Repeated failures in GitHub Actions became a significant challenge during the
+project. We worked through dependency security warnings, browser-testing issues,
+and installation failures on GitHub's testing computer. Understanding which
+step had failed and whether the problem came from the code, a dependency, or the
+testing environment required careful review.
 
-The specific failures, fixes, and lessons from these challenges will be expanded
-in the research paper.
+### Render Deployment
+
+Getting CallingIn online through Render was another hurdle. The application
+worked locally, but preparing and completing deployment required additional
+troubleshooting. Moving from a local project to a shareable application became
+a separate learning experience.
+
+### Token Use and Session Context
+
+I ran out of available tokens quickly while working with Codex and Claude. This
+affected how I divided tasks and how much work I could complete with each agent.
+Repeating explanations and restoring context between sessions were frustrating.
+I began asking more direct questions and thinking more carefully about what
+information each task needed.
+
+### Understanding and Organizing the Work
+
+At times, the agents produced changes faster than I could understand them. Git
+branches, worktrees, file locations, and documentation became difficult to
+follow. I had to slow down, ask questions, and review what had changed so I could
+remain responsible for the project.
 
 ## Learning Reflection
 
@@ -649,9 +660,10 @@ questions. Supporting records explain how the work developed:
 
 The **presentation deck** is available in [Project Links](#project-links).
 It covers the app's value and working features, design and technology choices,
-learning, and future ideas. Work on the **research paper** is planned for
-December 1, 2026. The [research notes](doc/research-paper-notes.md) already collect
-reflection material, workspace prompts, and evidence to develop into the paper.
+learning, and future ideas. The **research paper** is available as a
+[first draft (PDF)](doc/CallingIn_Research_Paper_First_Draft.pdf). The
+[research notes](doc/research-paper-notes.md) collect reflection material,
+workspace prompts, and evidence for further revision.
 
 Earlier sprint records, archived READMEs, and meeting drafts are retained as
 history. Their descriptions apply to their recorded dates and may differ from

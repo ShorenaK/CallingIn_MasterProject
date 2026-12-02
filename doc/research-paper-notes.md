@@ -246,3 +246,16 @@ This passage records Shorena's own observation. No token savings, communication
 efficiency, productivity gains, or causal change in behavior have been measured.
 The paper can explore what this directness felt like and when more explanation
 was still useful, without inventing experiences or research results.
+
+## December 1 Update: First Research Paper Draft
+
+The [first research paper draft (PDF)](CallingIn_Research_Paper_First_Draft.pdf)
+has been added to the repository and linked from the README. It is a first
+draft, not the final paper. The earlier planning notes above remain historical
+context and material for revision.
+
+The README Challenges section now covers GitHub Actions quality-check failures,
+Render deployment, token use and session context, and understanding and
+organizing agent-generated work. This wording reflects Shorena's account and
+the development notes; it does not claim measured token savings or productivity
+gains. Further paper review should verify claims and references against evidence.
