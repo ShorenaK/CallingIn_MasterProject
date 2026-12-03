@@ -99,7 +99,7 @@ direction for future development and evaluation.
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Live application                                   | [Open CallingIn](https://callingin-masterproject.onrender.com/)                                                               |
 | GitHub repository                                  | [CallingIn](https://github.com/ShorenaK/CallingIn_MasterProject)                                                              |
-| Research paper                                     | [Read the first draft (PDF)](doc/CallingIn_Research_Paper_First_Draft.pdf) · [Working notes](doc/research-paper-notes.md)     |
+| Research paper                                     | [Beyond Code — Research Paper (PDF)](doc/CallingIn_Research_Paper.pdf)                                                        |
 | Presentation deck                                  | [View the presentation](https://docs.google.com/presentation/d/15nzKAY4xDQGUjBMIm_a19WvKMEbe93wyT8amU9Iodi8/edit)             |
 | Ebook: If Words Had a Soul and the Right to Choose | [Read the full PDF](doc/ebook/If_Words_Had_a_Soul_and_the_Right_to_Choose.pdf) · [View on Payhip](https://payhip.com/b/htFDl) |
 
@@ -661,7 +661,7 @@ questions. Supporting records explain how the work developed:
 The **presentation deck** is available in [Project Links](#project-links).
 It covers the app's value and working features, design and technology choices,
 learning, and future ideas. The **research paper** is available as a
-[first draft (PDF)](doc/CallingIn_Research_Paper_First_Draft.pdf). The
+[Beyond Code — Research Paper (PDF)](doc/CallingIn_Research_Paper.pdf). The
 [research notes](doc/research-paper-notes.md) collect reflection material,
 workspace prompts, and evidence for further revision.
 
