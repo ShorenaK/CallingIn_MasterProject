@@ -54,44 +54,47 @@ postponed.
 
 ## Mission
 
-CallingIn's mission is to make meaningful communication easier, help people
-begin conversations they might otherwise avoid, and respect each person's
-boundaries.
+**Some relationships end because they should. Others end because no one knew what to say or how to say it.**
 
-The idea comes from the belief that **we were never meant to carry every burden
-alone**. Sometimes we need someone who knows us, listens to us, or simply sits
-beside us while we are still figuring things out. Reaching out can be difficult,
-and being asked to connect should also leave room to say, “Not right now.”
+Words can build relationships, destroy them, and leave people carrying the consequences for years or even a lifetime.
 
-At its heart, **CallingIn is about helping people find both the words to begin a
-conversation and the human connections that make those conversations meaningful.**
-AI assistance is part of that future vision; a Trusted Circle for human support
-without AI is another idea for later development.
+CallingIn exists to challenge the way we communicate. Its mission is to help people address what has been misunderstood, say what has been left unsaid, and move forward without unnecessary resentment, uncertainty, or regret.
 
-CallingIn is a communication project. It is not intended to diagnose or treat
-mental health conditions or replace professional care.
+Whether the intention is to **Reconnect, Restore, or Release**, CallingIn provides a space for honest and meaningful communication while respecting each person's boundaries and right to choose.
+
+**Not every relationship needs to be saved, but not every relationship needs to be lost.**
+
+---
+
+## The Philosophy Behind CallingIn
+
+**Words may be forgotten, but the emotions they leave behind can last a lifetime.**
+
+This observation is also central to my book, _If Words Had a Soul and the Right to Choose_, which explores the power of words, their misuse, and their lasting consequences on human relationships.
+
+Conflict can arise not only from the words exchanged but also from the emotions those words awaken. Even when the original words are forgotten, the feelings they created may remain.
+
+CallingIn seeks to address this problem through AI-assisted communication, positioning AI as a mediator between human intention and expression.
+
+---
 
 ## Why AI-Assisted Communication?
 
-Finding the right words can be difficult, especially when emotions are strong.
-What we intend to express may come across differently to another person. A
-message meant to explain hurt, ask for understanding, or reconnect can sound
-blaming or pressuring.
+**What we mean, what we say, and what another person hears are not always the same.**
 
-CallingIn's vision is to offer AI as an optional writing companion: helping
-someone pause, consider how their words might be received, and explore another
-way to express the same meaning. It could suggest removing accusatory wording,
-softening an unintended demand, or making a request clearer—while leaving the
-person in control of what they say and send.
+Even with good intentions, the words we choose can create misunderstandings, deepen disagreements, or complicate relationships unnecessarily.
 
-This idea connects to my book, _If Words Had a Soul and the Right to Choose_,
-which reflects on words, intention, and their lasting effects. AI cannot know
-everything about a relationship or guarantee a better conversation. Its proposed
-role is to support thoughtful expression while preserving the writer's voice and
-the recipient's freedom to respond.
+CallingIn introduces the concept of AI as an optional communication mediator, designed to bridge the gap between intention, expression, and interpretation. Its purpose is to help individuals reconsider their choice of words, recognize potential misunderstandings, and communicate more clearly without losing their authentic voice.
 
-Real AI generation is not connected in the current application. This remains a
-direction for future development and evaluation.
+**AI should help us choose our words, not speak on our behalf.**
+
+The individual remains the author, the decision-maker, and the owner of their words. AI is not there to judge, take sides, or determine the future of a relationship.
+
+_The AI interface is currently implemented, but live AI generation is not yet connected. This remains a direction for future development and evaluation._
+
+---
+
+_CallingIn is a communication application. It is not intended to diagnose or treat mental health conditions or replace professional care._
 
 ## Project Links
 
